@@ -4,7 +4,6 @@
    Product data, authentication and cart
 ========================================= */
 
-
 /* =========================================
    1. PRODUCT IMAGE LINKS
 
@@ -48,10 +47,33 @@ const productImages = [
     "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=600&q=70",
 
     // Power bank
-    "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=600&q=70"
+    "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=600&q=70",
+
+    // Classic cotton T-shirt
+    "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=70",
+
+    // Denim jacket
+    "https://images.unsplash.com/photo-1551537482-f2075a1d41f2?auto=format&fit=crop&w=600&q=70",
+
+    // Hoodie
+    "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=70",
+
+    // Casual shirt
+    "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?auto=format&fit=crop&w=600&q=70",
+
+    // Sports sneakers
+    "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=70",
+
+    // White casual sneakers
+    "https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=600&q=70",
+
+    // Running shoes
+    "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=600&q=70",
+
+    // Lifestyle shoes
+    "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=600&q=70"
 
 ];
-
 
 /* =========================================
    2. PRODUCT DATA
@@ -153,10 +175,73 @@ const products = [
         category: "Phones",
         price: 1299,
         image: 11
+    },
+
+    {
+        id: 13,
+        name: "Classic Cotton T-Shirt",
+        category: "Clothing",
+        price: 599,
+        image: 12
+    },
+
+    {
+        id: 14,
+        name: "Casual Denim Jacket",
+        category: "Clothing",
+        price: 1499,
+        image: 13
+    },
+
+    {
+        id: 15,
+        name: "Everyday Hoodie",
+        category: "Clothing",
+        price: 999,
+        image: 14
+    },
+
+    {
+        id: 16,
+        name: "Casual Shirt",
+        category: "Clothing",
+        price: 899,
+        image: 15
+    },
+
+    {
+        id: 17,
+        name: "Classic Sports Sneakers",
+        category: "Shoes",
+        price: 1999,
+        image: 16
+    },
+
+    {
+        id: 18,
+        name: "White Casual Sneakers",
+        category: "Shoes",
+        price: 2499,
+        image: 17
+    },
+
+    {
+        id: 19,
+        name: "Running Shoes",
+        category: "Shoes",
+        price: 1799,
+        image: 18
+    },
+
+    {
+        id: 20,
+        name: "Lifestyle Shoes",
+        category: "Shoes",
+        price: 2299,
+        image: 19
     }
 
 ];
-
 
 /* =========================================
    3. APPLICATION STATE
@@ -196,7 +281,6 @@ let sortOption = "featured";
 let authMode = "login";
 let pendingCheckout = false;
 let toastTimer;
-
 
 /* =========================================
    4. DOM ELEMENTS
@@ -262,7 +346,6 @@ const formMessage = document.getElementById("formMessage");
 
 const toast = document.getElementById("toast");
 
-
 /* =========================================
    5. LOCAL STORAGE FUNCTIONS
 ========================================= */
@@ -302,7 +385,6 @@ function saveSession() {
 
 }
 
-
 /* =========================================
    6. PRICE FORMATTER
 ========================================= */
@@ -316,7 +398,6 @@ function formatPrice(price) {
     }).format(price);
 
 }
-
 
 /* =========================================
    7. TOAST NOTIFICATION
@@ -337,7 +418,6 @@ function showToast(message) {
     }, 2500);
 
 }
-
 
 /* =========================================
    8. RENDER PRODUCTS
@@ -458,7 +538,6 @@ function renderProducts() {
 
 }
 
-
 /* =========================================
    9. CATEGORY FILTER
 ========================================= */
@@ -484,7 +563,6 @@ categoryList.addEventListener("click", event => {
     renderProducts();
 
 });
-
 
 /* =========================================
    10. SEARCH FUNCTION
@@ -516,7 +594,6 @@ mobileSearch.addEventListener("input", event => {
 
 });
 
-
 /* =========================================
    11. PRICE SORTING
 ========================================= */
@@ -528,7 +605,6 @@ sortSelect.addEventListener("change", event => {
     renderProducts();
 
 });
-
 
 /* =========================================
    12. RESET FILTERS
@@ -561,7 +637,6 @@ document.getElementById("resetFilters").addEventListener("click", () => {
 
 });
 
-
 /* =========================================
    13. ADD TO CART
 ========================================= */
@@ -577,7 +652,6 @@ productGrid.addEventListener("click", event => {
     addToCart(productId);
 
 });
-
 
 function addToCart(productId) {
 
@@ -607,7 +681,6 @@ function addToCart(productId) {
     showToast("Product added to your cart.");
 
 }
-
 
 /* =========================================
    14. UPDATE CART
@@ -722,7 +795,6 @@ function updateCart() {
 
 }
 
-
 /* =========================================
    15. CART QUANTITY AND REMOVE
 ========================================= */
@@ -771,7 +843,6 @@ cartItems.addEventListener("click", event => {
 
 });
 
-
 /* =========================================
    16. CART DRAWER
 ========================================= */
@@ -790,7 +861,6 @@ function openCart() {
 
 }
 
-
 function hideCart() {
 
     cartDrawer.classList.remove("open");
@@ -805,13 +875,11 @@ function hideCart() {
 
 }
 
-
 cartButton.addEventListener("click", openCart);
 
 closeCart.addEventListener("click", hideCart);
 
 cartOverlay.addEventListener("click", hideCart);
-
 
 /* =========================================
    17. AUTHENTICATION MODAL
@@ -829,7 +897,6 @@ function openAuth(mode = "login") {
 
 }
 
-
 function closeAuth() {
 
     authOverlay.classList.remove("show");
@@ -844,7 +911,6 @@ function closeAuth() {
 
 }
 
-
 document.getElementById("closeAuth").addEventListener("click", closeAuth);
 
 authOverlay.addEventListener("click", event => {
@@ -857,7 +923,6 @@ authOverlay.addEventListener("click", event => {
 
 });
 
-
 accountButton.addEventListener("click", () => {
 
     pendingCheckout = false;
@@ -865,7 +930,6 @@ accountButton.addEventListener("click", () => {
     openAuth("login");
 
 });
-
 
 /* =========================================
    18. LOGIN / SIGNUP TABS
@@ -880,7 +944,6 @@ document.querySelectorAll(".auth-tab").forEach(tab => {
     });
 
 });
-
 
 function setAuthMode(mode) {
 
@@ -929,7 +992,6 @@ function setAuthMode(mode) {
 
 }
 
-
 /* =========================================
    19. FORM VALIDATION
 ========================================= */
@@ -946,7 +1008,6 @@ function clearErrors() {
 
 }
 
-
 function validateEmail(email) {
 
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -954,7 +1015,6 @@ function validateEmail(email) {
     return emailPattern.test(email);
 
 }
-
 
 function validateForm() {
 
@@ -999,7 +1059,6 @@ function validateForm() {
 
 }
 
-
 /* =========================================
    20. LOGIN AND SIGNUP
 ========================================= */
@@ -1027,7 +1086,6 @@ authForm.addEventListener("submit", event => {
     }
 
 });
-
 
 function registerUser(name, email, password) {
 
@@ -1062,7 +1120,6 @@ function registerUser(name, email, password) {
 
 }
 
-
 function loginUser(email, password) {
 
     const user = users.find(user => {
@@ -1084,7 +1141,6 @@ function loginUser(email, password) {
     completeLogin(user);
 
 }
-
 
 /* =========================================
    21. COMPLETE LOGIN
@@ -1117,7 +1173,6 @@ function completeLogin(user) {
 
 }
 
-
 /* =========================================
    22. ACCOUNT DISPLAY
 ========================================= */
@@ -1146,7 +1201,6 @@ function updateAccountUI() {
 
 }
 
-
 /* =========================================
    23. LOGOUT
 ========================================= */
@@ -1162,7 +1216,6 @@ logoutButton.addEventListener("click", () => {
     showToast("You have logged out.");
 
 });
-
 
 /* =========================================
    24. CHECKOUT
@@ -1196,7 +1249,6 @@ checkoutButton.addEventListener("click", () => {
 
 });
 
-
 function completeCheckout() {
 
     if (cart.length === 0) return;
@@ -1227,7 +1279,6 @@ function completeCheckout() {
 
 }
 
-
 /* =========================================
    25. KEYBOARD CONTROLS
 ========================================= */
@@ -1249,7 +1300,6 @@ document.addEventListener("keydown", event => {
     }
 
 });
-
 
 /* =========================================
    26. INITIALIZE APPLICATION
@@ -1300,7 +1350,7 @@ function initializeApp() {
 
 }
 
-
 // Start the application
 
 initializeApp();
+
